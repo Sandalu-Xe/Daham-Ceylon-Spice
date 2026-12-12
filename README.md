@@ -31,7 +31,7 @@ src/
   services/        External inquiry submission
   types/           Shared product types
   utils/           Class names and responsive image URLs
-api/               Vercel serverless endpoints
+worker/            Cloudflare Worker API and static-asset fallback
 assets/            Original product photos (not publicly served)
 public/            Full-size product images, thumbnails and certificates
 scripts/           Reproducible image preparation
@@ -71,6 +71,42 @@ npm run format:check
 
 ## Deployment
 
-Vercel uses `npm run build`, serves `dist`, and runs `api/images.ts` as a serverless endpoint. The Express server is for local development and optional Node hosting. For Node hosting, build first, then run `NODE_ENV=production PORT=3001 npm run dev` with development dependencies installed (the entry point uses `tsx`).
+### Cloudflare Workers
+
+`wrangler.jsonc` deploys the Vite `dist` folder and `worker/index.ts` together. Static files are served directly by Cloudflare; `/api/*` requests go to the Worker. `/api/images` returns the shared product catalog. Unknown API routes return JSON 404 responses. The SPA fallback supports website navigation, including the existing hash routes.
+
+To connect this repository in Cloudflare **Workers & Pages → Create → Import a repository**, choose **Workers** and use:
+
+| Setting           | Value                           |
+| ----------------- | ------------------------------- |
+| Repository        | `Sandalu-Xe/Daham-Ceylon-Spice` |
+| Production branch | `main`                          |
+| Root directory    | Repository root                 |
+| Build command     | `npm run build`                 |
+| Deploy command    | `npx wrangler deploy`           |
+| Worker name       | `daham-ceylon-spice`            |
+
+Use Node.js 22 or newer in the build environment. No database, R2 bucket, application secrets, or custom domain is required. Cloudflare supplies a `workers.dev` URL after deployment. Add a custom domain later in the Worker's settings if desired.
+
+For deployment from your computer:
+
+```sh
+npx wrangler login
+npm run deploy
+```
+
+Choose the intended Cloudflare account when prompted. Authentication belongs in Wrangler's login or Cloudflare's build settings, never in the repository.
+
+To test the production build in the local Workers runtime:
+
+```sh
+npm run preview:worker
+```
+
+Open http://localhost:8787 and check `/api/images`, `/#/gallery`, and `/#/certification`. `npm run deploy:check` builds and validates the Worker bundle without publishing. The ordinary `npm run dev` server remains available on port 3001 with `PORT=3001`.
+
+The Express server is for local development and optional Node hosting. For Node hosting, build first, then run `NODE_ENV=production PORT=3001 npm run dev` with development dependencies installed (the entry point uses `tsx`).
+
+Workers static asset routing follows the [Cloudflare documentation](https://developers.cloudflare.com/workers/static-assets/binding/).
 
 The inquiry form submits to FormSubmit using the configured business email. Initial activation may be required by that service. Browser/server secrets must never be added to the client Vite configuration.

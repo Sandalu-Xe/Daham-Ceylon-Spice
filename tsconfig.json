@@ -19,5 +19,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["src", "api", "server.ts", "vite.config.ts", "tests"]
+  "include": ["src", "worker", "server.ts", "vite.config.ts", "tests"]
 }
