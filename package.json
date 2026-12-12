@@ -14,9 +14,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run typecheck && npm test && npm run build",
-    "deploy": "npm run build && wrangler deploy",
-    "deploy:check": "npm run build && wrangler deploy --dry-run",
-    "preview:worker": "npm run build && wrangler dev --port 8787"
+    "deploy": "wrangler deploy",
+    "deploy:check": "wrangler deploy --dry-run",
+    "preview:worker": "wrangler dev --port 8787"
   },
   "dependencies": {
     "clsx": "^2.1.1",

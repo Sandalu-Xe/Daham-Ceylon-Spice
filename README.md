@@ -77,16 +77,18 @@ npm run format:check
 
 To connect this repository in Cloudflare **Workers & Pages → Create → Import a repository**, choose **Workers** and use:
 
-| Setting           | Value                           |
-| ----------------- | ------------------------------- |
-| Repository        | `Sandalu-Xe/Daham-Ceylon-Spice` |
-| Production branch | `main`                          |
-| Root directory    | Repository root                 |
-| Build command     | `npm run build`                 |
-| Deploy command    | `npx wrangler deploy`           |
-| Worker name       | `daham-ceylon-spice`            |
+| Setting           | Value                                       |
+| ----------------- | ------------------------------------------- |
+| Repository        | `Sandalu-Xe/Daham-Ceylon-Spice`             |
+| Production branch | `main`                                      |
+| Root directory    | Repository root                             |
+| Build command     | Leave empty (Wrangler builds automatically) |
+| Deploy command    | `npx wrangler deploy`                       |
+| Worker name       | `daham-ceylon-spice`                        |
 
 Use Node.js 22 or newer in the build environment. No database, R2 bucket, application secrets, or custom domain is required. Cloudflare supplies a `workers.dev` URL after deployment. Add a custom domain later in the Worker's settings if desired.
+
+Wrangler runs `npm run build` through the `build.command` setting before deploying, so `dist` is created even on a fresh checkout. Keep the dashboard deploy command as `npx wrangler deploy`. A separate dashboard build command is unnecessary and would build the site twice. This uses [Wrangler custom builds](https://developers.cloudflare.com/workers/wrangler/custom-builds/).
 
 For deployment from your computer:
 
