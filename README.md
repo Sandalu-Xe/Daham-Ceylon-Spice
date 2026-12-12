@@ -1,103 +1,76 @@
-# 🌿🌶️ Daham Ceylon Spice
+# Daham Ceylon Spice
 
-[![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)](https://reactjs.org/)
-[![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-black?style=for-the-badge&logo=framer&logoColor=blue)](https://www.framer.com/motion/)
+React, TypeScript and Vite website for Daham Ceylon Spice. Includes the product collection, gallery with full-size previews, certification documents, and a shared inquiry form.
 
-> **Partner with the Soul of Ceylon.** A premium digital experience for Sri Lanka's finest organic spices.
+## Run locally
 
-Daham Ceylon Spice is a high-performance, aesthetically pleasing web application designed for a premium spice exporter. It features a modern, responsive design that captures the essence of Sri Lankan heritage while providing a seamless B2B inquiry experience.
+Use Node.js 22 or newer and npm.
 
----
-
-## ✨ Key Features
-
-- 🚀 **Modern Tech Stack**: Built with React 19, Vite, and TypeScript for maximum speed and reliability.
-- 🎨 **Premium Design**: A "Warm Organic" aesthetic using a custom color palette (Cream, Gold, Mustard, Dark) and serif typography.
-- 🎭 **Immersive Animations**: Smooth scroll reveals, and interactive elements powered by `motion/react`.
-- 📧 **Direct Inquiries**: Integrated with FormSubmit.co for direct-to-inbox lead generation without a complex backend.
-- 📱 **Fully Responsive**: Optimized for every device, from mobile phones to ultra-wide monitors.
-- 🛠️ **Vercel Ready**: Pre-configured for seamless deployment as a serverless application.
-
----
-
-## 🛠️ Tech Stack
-
-- **Frontend**: [React 19](https://react.dev/), [React Router 7](https://reactrouter.com/)
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
-- **Animations**: [Motion](https://motion.dev/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Backend (Dev)**: [Express](https://expressjs.com/)
-- **Deployment**: [Vercel](https://vercel.com/) (Serverless Functions)
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- [npm](https://www.npmjs.com/)
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Sandalu-Xe/daham-ceylon-spice.git
-   cd daham-ceylon-spice
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-   The app will be available at `http://localhost:3000`.
-
----
-
-## 📦 Deployment
-
-### Vercel (Recommended)
-
-This project is pre-configured for Vercel. 
-
-1. Push your code to GitHub.
-2. Import the project into Vercel.
-3. Vercel will automatically detect the settings and deploy.
-
-**Note**: The first time you submit the contact form, you will receive an activation email from FormSubmit.co to verify your inbox.
-
----
-
-## 📂 Project Structure
-
-```text
-├── api/                
-├── src/
-│   ├── components/     # Reusable UI components
-│   ├── pages/          # Page components (Home, Contact, etc.)
-│   ├── services/       # API and data services
-│   ├── App.tsx         # Main application entry
-│   └── index.css       # Global styles & Tailwind config
-├── server.ts           # Local development Express server
-├── vercel.json         # Vercel routing configuration
-└── vite.config.ts      # Vite build configuration
+```sh
+npm ci
+PORT=3001 npm run dev
 ```
 
----
+Open http://localhost:3001. The server defaults to port 3000 when `PORT` is omitted. No API keys are required. Set `DISABLE_HMR=true` only when the hosting environment requires it.
 
-## 🌿 Soul of Ceylon
+## Project structure
 
-*Daham Ceylon Spice is more than just a business; it's a bridge between the lush plantations of Sri Lanka and the global market. Every line of code in this project is crafted to reflect the quality and purity of the spices it represents.*
+```text
+src/
+  components/
+    certificates/  Certificate document gallery
+    contact/       Shared contact section and inquiry form
+    home/          Hero, features and featured products
+    icons/         Shared SVG icons
+    layout/        Navigation, footer and animated routes
+    products/      Product card, carousel and image preview
+  config/          Business details and navigation links
+  data/            Product catalog, certificates and API gallery data
+  hooks/           Theme and inquiry form lifecycle
+  pages/           Route-level composition
+  services/        External inquiry submission
+  types/           Shared product types
+  utils/           Class names and responsive image URLs
+api/               Vercel serverless endpoints
+assets/            Original product photos (not publicly served)
+public/            Full-size product images, thumbnails and certificates
+scripts/           Reproducible image preparation
+tests/            Catalog, form and rendering regression checks
+server.ts          Local Express server with Vite middleware
+```
 
-<img width="1680" height="884" alt="image" src="https://github.com/user-attachments/assets/85b42f80-60bd-4de8-a9f8-51693fcc0197" />
+## Content changes
 
----
+- Products: edit `src/data/products.ts`. Keep IDs unique and stable. `image` is the front photo; optional `images` lists the front and back in that order. Cards switch to the back on hover without Front/Back buttons.
+- Images: full-resolution PNGs live in `public/images`. Cards use 480px and 960px transparent WebP thumbnails in `public/images/optimized`; previews use the original full-resolution image.
+- Certificates: edit `src/data/certificates.ts`; store the actual documents in `public/certificates`.
+- Contact details and navigation: edit `src/config/site.ts`.
+- Local and deployed `/api/images` endpoints share `src/data/gallery.ts`, derived from the same product catalog as the website.
 
-Developed with ❤️ for **Daham Ceylon Spice**.
+## Image preparation
+
+Original photos are preserved in `assets/source-products`. Background removal changes the alpha channel without redrawing packet text. These scripts require a separate Python environment with Pillow and, for background removal, `rembg[cpu]`.
+
+```sh
+python scripts/prepare-product-cutouts.py
+python scripts/optimize-product-images.py
+```
+
+The background-removal tool downloads its model on first use. Inspect newly prepared cutouts before publishing. Regenerate thumbnails whenever a product PNG changes.
+
+## Checks
+
+```sh
+npm run typecheck
+npm test
+npm run build
+npm run format:check
+```
+
+`npm run check` runs type checks, tests and the production build. `npm run format` formats source files and documentation. Tests mock inquiry requests; they never send email.
+
+## Deployment
+
+Vercel uses `npm run build`, serves `dist`, and runs `api/images.ts` as a serverless endpoint. The Express server is for local development and optional Node hosting. For Node hosting, build first, then run `NODE_ENV=production PORT=3001 npm run dev` with development dependencies installed (the entry point uses `tsx`).
+
+The inquiry form submits to FormSubmit using the configured business email. Initial activation may be required by that service. Browser/server secrets must never be added to the client Vite configuration.
