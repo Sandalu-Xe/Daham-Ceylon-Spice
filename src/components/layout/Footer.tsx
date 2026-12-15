@@ -136,7 +136,17 @@ const Footer = memo(() => (
       >
         <p>© 2026 Daham Ceylon Spice (PVT) LTD. All Rights Reserved.</p>
         <div className="flex gap-8">
-          <p>Design &amp; Development by Axiperia</p>
+          <p>
+            Designed and developed by{' '}
+            <a
+              href="https://www.facebook.com/share/1ChbmVignv/?mibextid=wwXIfr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-brand-gold focus-visible:text-brand-gold underline underline-offset-4 transition-colors"
+            >
+              Xlogica
+            </a>
+          </p>
         </div>
       </motion.div>
     </div>
