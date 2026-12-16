@@ -7,7 +7,7 @@ import { WhatsappIcon } from './components/icons/WhatsappIcon';
 
 import { useEffect } from 'react';
 import { useTheme } from './hooks/useTheme';
-import { HashRouter as Router, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import AnimatedRoutes from './components/layout/AnimatedRoutes';

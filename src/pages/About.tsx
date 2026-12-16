@@ -30,7 +30,9 @@ const About = memo(() => (
       >
         <div className="aspect-[3/4] relative z-10">
           <img
-            src="/images/about.jpg"
+            src="/assets/images/optimized/about-1920.webp"
+            srcSet="/assets/images/optimized/about-960.webp 960w, /assets/images/optimized/about-1920.webp 1920w"
+            sizes="100vw"
             alt="Traditional Spice Crafting"
             className="w-full h-full object-cover rounded-lg shadow-xl"
             loading="lazy"

@@ -21,8 +21,8 @@ export default function Gallery() {
           </p>
           <h1 className="text-4xl md:text-6xl font-serif mb-4">Our Product Gallery</h1>
           <p className="text-muted dark:text-white/60 max-w-2xl mx-auto">
-            Explore our full spice collection. Hover over a packet to see its reverse, or select
-            View larger for a closer look.
+            Explore our full spice collection. Hover over or tap a packet to see its reverse, or
+            select View larger for a closer look.
           </p>
         </motion.header>
 

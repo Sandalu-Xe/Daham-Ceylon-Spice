@@ -1,12 +1,15 @@
 import { galleryImages } from '../src/data/gallery';
+import { handleInquiry, type InquiryEnv } from './inquiries';
 
-interface Env {
+interface Env extends InquiryEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
+
+    if (pathname === '/api/inquiries') return handleInquiry(request, env);
 
     if (pathname === '/api/images') {
       if (request.method !== 'GET' && request.method !== 'HEAD') {

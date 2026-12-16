@@ -1,6 +1,6 @@
 import { products } from './products';
 
-/** Shared by the local Express endpoint and the Cloudflare Worker. */
+/** Shared by the local Vite endpoint and the Cloudflare Worker. */
 export const galleryImages = products.map((product) => ({
   id: product.id,
   url: product.image,

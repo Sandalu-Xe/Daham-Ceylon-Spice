@@ -32,6 +32,7 @@ export default function InquiryForm() {
         <input
           id={`${id}-email`}
           type="email"
+          maxLength={254}
           name="email"
           autoComplete="email"
           placeholder="Your Email Address"
@@ -49,6 +50,7 @@ export default function InquiryForm() {
           name="message"
           placeholder="Tell us about your requirements"
           rows={4}
+          maxLength={5000}
           className="w-full bg-transparent border-b border-brand-dark/20 py-3 text-brand-dark focus:border-brand-gold outline-none transition-colors"
           required
           disabled={submitting}

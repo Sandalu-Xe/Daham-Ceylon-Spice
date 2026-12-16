@@ -80,7 +80,10 @@ export default function QualitySection() {
                 className={`relative overflow-hidden rounded-xl border border-white/20 bg-white shadow-2xl transition-transform duration-500 motion-safe:group-hover:rotate-0 ${index === 0 ? '-rotate-2' : 'rotate-2'}`}
               >
                 <img
-                  src={certificate.url}
+                  src={certificate.preview}
+                  srcSet={certificate.srcSet}
+                  sizes="(min-width: 1024px) 420px, 85vw"
+                  decoding="async"
                   alt={`${certificate.title} — Daham Ceylon Spice Limited`}
                   loading="lazy"
                   className="aspect-[3/4] w-full object-contain"

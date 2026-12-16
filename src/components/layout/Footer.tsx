@@ -35,7 +35,7 @@ const Footer = memo(() => (
           <div className="flex items-center gap-3 mb-8">
             <div className="h-12 w-auto flex items-center justify-center">
               <img
-                src="/images/logo.png"
+                src="/assets/images/optimized/logo-192.webp"
                 alt="Daham Ceylon Spice "
                 className="h-full w-auto object-contain"
                 onError={(event) => {
@@ -132,22 +132,20 @@ const Footer = memo(() => (
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, delay: 0.5 }}
-        className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-xs md:text-sm font-medium uppercase tracking-[0.2em] text-white/50"
+        className="pt-8 border-t border-brand-gold/15 flex flex-col md:flex-row justify-between items-center gap-3 md:gap-8 font-serif text-sm md:text-base font-normal leading-relaxed tracking-normal text-center md:text-left text-white/65"
       >
         <p>© 2026 Daham Ceylon Spice (PVT) LTD. All Rights Reserved.</p>
-        <div className="flex gap-8">
-          <p>
-            Designed and developed by{' '}
-            <a
-              href="https://www.facebook.com/share/1ChbmVignv/?mibextid=wwXIfr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-brand-gold focus-visible:text-brand-gold underline underline-offset-4 transition-colors"
-            >
-              Xlogica
-            </a>
-          </p>
-        </div>
+        <p className="shrink-0">
+          Designed and developed by{' '}
+          <a
+            href="https://www.facebook.com/share/1ChbmVignv/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-1 font-medium italic text-brand-gold decoration-brand-gold/40 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold transition-colors"
+          >
+            Xlogica
+          </a>
+        </p>
       </motion.div>
     </div>
   </footer>

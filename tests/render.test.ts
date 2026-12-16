@@ -15,6 +15,7 @@ test('gallery renders every card, responsive pictures and image preview controls
   assert.equal((html.match(/<h3/g) ?? []).length, 15);
   assert.equal((html.match(/>View larger<\/button>/g) ?? []).length, 15);
   assert.ok(html.includes('srcSet='));
+  assert.equal((html.match(/<img/g) ?? []).length, 15, 'Only front photos load before interaction');
   assert.ok(!html.includes('>Front</button>'));
   assert.ok(!html.includes('>Back</button>'));
 });

@@ -27,7 +27,7 @@ test('Worker rejects writes and returns JSON 404 for unknown API routes', async 
 });
 
 test('Worker delegates website and image requests to the static asset binding', async () => {
-  for (const path of ['/', '/gallery', '/images/curry-powder.png']) {
+  for (const path of ['/', '/gallery', '/assets/images/curry-powder.png']) {
     let received: Request | undefined;
     const original = request(path);
     const response = await worker.fetch(original, {

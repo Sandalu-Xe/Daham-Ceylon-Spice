@@ -31,11 +31,20 @@ test('catalog preserves all products with unique IDs, names and source images', 
 test('every product image has both responsive thumbnails and full-resolution source', () => {
   for (const product of products)
     for (const photo of product.images ?? [product.image]) {
-      for (const url of [photo, productThumbnail(photo, 480), productThumbnail(photo, 960)]) {
+      for (const url of [
+        photo,
+        productThumbnail(photo, 320),
+        productThumbnail(photo, 480),
+        productThumbnail(photo, 960),
+      ]) {
         assert.ok(existsSync(assetPath(url)), `Missing ${url}`);
       }
     }
-  for (const certificate of certificates) assert.ok(existsSync(assetPath(certificate.url)));
+  for (const certificate of certificates) {
+    assert.ok(existsSync(assetPath(certificate.url)));
+    assert.ok(existsSync(assetPath(certificate.preview)));
+  }
+  assert.ok(existsSync(assetPath('/assets/images/optimized/logo-192.webp')));
 });
 
 test('API gallery uses the same catalog and has no remote placeholder photos', () => {
@@ -43,7 +52,7 @@ test('API gallery uses the same catalog and has no remote placeholder photos', (
     galleryImages.map((image) => image.id),
     products.map((product) => product.id),
   );
-  assert.ok(galleryImages.every((image) => image.url.startsWith('/images/')));
+  assert.ok(galleryImages.every((image) => image.url.startsWith('/assets/images/')));
 });
 
 test('navigation contains gallery and certifications; inquiry messages are URL-encoded', () => {

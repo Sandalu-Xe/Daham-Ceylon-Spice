@@ -21,7 +21,10 @@ export default function CertificateGallery() {
             className="block rounded-lg overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-gold"
           >
             <img
-              src={certificate.url}
+              src={certificate.preview}
+              srcSet={certificate.srcSet}
+              sizes="(min-width: 1024px) 420px, 85vw"
+              decoding="async"
               alt={`${certificate.title} — Daham Ceylon Spice Limited`}
               className="w-full aspect-[3/4] object-contain bg-white"
               loading="lazy"

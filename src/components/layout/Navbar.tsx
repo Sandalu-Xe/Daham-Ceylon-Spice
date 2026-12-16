@@ -35,7 +35,7 @@ const Navbar = memo(({ isDark, toggleTheme }: NavbarProps) => {
         <Link to="/" className="flex items-center gap-3">
           <div className="h-12 w-auto flex items-center justify-center">
             <img
-              src="/images/logo.png"
+              src="/assets/images/optimized/logo-192.webp"
               alt="Daham Ceylon Spice Logo"
               className="h-full w-auto object-contain"
               onError={(event) => {

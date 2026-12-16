@@ -32,7 +32,9 @@ const Hero = memo(() => {
           initial={{ scale: 1.1 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.5, ease: 'easeOut' }}
-          src="/images/hero.jpg"
+          src="/assets/images/optimized/hero-1920.webp"
+          srcSet="/assets/images/optimized/hero-960.webp 960w, /assets/images/optimized/hero-1920.webp 1920w"
+          sizes="100vw"
           alt="Premium Ceylon Spices"
           className="w-full h-full object-cover"
           loading="eager"

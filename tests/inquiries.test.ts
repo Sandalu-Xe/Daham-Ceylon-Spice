@@ -6,12 +6,13 @@ test('submits named fields and accepts the provider success response', async (co
   const fetchMock = context.mock.method(
     globalThis,
     'fetch',
-    async (_url: string | URL | Request, options?: RequestInit) => {
+    async (url: string | URL | Request, options?: RequestInit) => {
+      assert.equal(url, '/api/inquiries');
       assert.equal(options?.method, 'POST');
       const body = JSON.parse(String(options?.body));
       assert.equal(body.email, 'test@example.com');
       assert.equal(body.message, 'Bulk inquiry');
-      return new Response(JSON.stringify({ success: 'true' }));
+      return new Response(JSON.stringify({ success: true }));
     },
   );
   await submitInquiry({ email: ' test@example.com ', message: ' Bulk inquiry ' });

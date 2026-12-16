@@ -24,6 +24,6 @@ for source in sorted((root / 'assets/source-products').glob('organic-*.jpg')):
         left, top, right, bottom = bounds
         padding = round(max(right - left, bottom - top) * 0.04)
         result = result.crop((left - padding, top - padding, right + padding, bottom + padding))
-    destination = root / 'public/images' / source.with_suffix('.png').name
+    destination = root / 'public/assets/images' / source.with_suffix('.png').name
     result.save(destination, optimize=True)
     print(source.with_suffix('.png').name, flush=True)

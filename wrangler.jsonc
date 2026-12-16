@@ -3,6 +3,16 @@
   "name": "daham-ceylon-spice",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
+  "vars": {
+    "INQUIRY_FROM": "Daham Ceylon Spice <inquiries@dahamceylonspices.com>",
+  },
+  "ratelimits": [
+    {
+      "name": "INQUIRY_RATE_LIMIT",
+      "namespace_id": "103104144",
+      "simple": { "limit": 5, "period": 60 },
+    },
+  ],
   "build": {
     "command": "npm run build",
     "watch_dir": ["src", "public", "index.html", "vite.config.ts"],

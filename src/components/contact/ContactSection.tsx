@@ -12,7 +12,9 @@ export default function ContactSection({ page = false }: { page?: boolean }) {
     >
       <div className="absolute inset-0 opacity-10">
         <img
-          src="/images/background.jpg"
+          src="/assets/images/optimized/background-1920.webp"
+          srcSet="/assets/images/optimized/background-960.webp 960w, /assets/images/optimized/background-1920.webp 1920w"
+          sizes="100vw"
           alt=""
           className="w-full h-full object-cover"
           loading="lazy"
@@ -43,9 +45,7 @@ export default function ContactSection({ page = false }: { page?: boolean }) {
                 <div className="w-10 h-10 rounded-full bg-brand-gold/20 flex items-center justify-center shrink-0">
                   <Mail className="text-brand-gold w-5 h-5" />
                 </div>
-                <span className="text-sm font-bold uppercase tracking-widest break-all">
-                  {site.email}
-                </span>
+                <span className="text-sm font-medium tracking-normal break-all">{site.email}</span>
               </motion.a>
               <motion.a
                 href={site.whatsappUrl}
@@ -57,8 +57,8 @@ export default function ContactSection({ page = false }: { page?: boolean }) {
                 <div className="w-10 h-10 rounded-full bg-brand-gold/20 flex items-center justify-center shrink-0">
                   <Phone className="text-brand-gold w-5 h-5" />
                 </div>
-                <span className="text-sm font-bold uppercase tracking-widest">
-                  JOIN OUR WHATSAPP CHANNEL
+                <span className="text-sm font-medium tracking-normal">
+                  Join our WhatsApp channel
                 </span>
               </motion.a>
               <motion.a
@@ -71,7 +71,7 @@ export default function ContactSection({ page = false }: { page?: boolean }) {
                 <div className="w-10 h-10 rounded-full bg-brand-gold/20 flex items-center justify-center shrink-0">
                   <MapPin className="text-brand-gold w-5 h-5" />
                 </div>
-                <span className="text-sm font-bold uppercase tracking-widest leading-relaxed">
+                <span className="text-sm font-medium tracking-normal leading-relaxed">
                   {site.address}
                 </span>
               </motion.a>
