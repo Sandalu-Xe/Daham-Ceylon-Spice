@@ -7,6 +7,7 @@ export const site = {
   address: '24A, Totara View, Wellsford, 0900, Auckland, New Zealand',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=24A,+Totara+View,+Wellsford,+0900,+Auckland,+New+Zealand',
+  instagramUrl: 'https://www.instagram.com/dahamceylonspice?avpt=aHV4NWhyZ2ZxMHFx',
   facebookUrl: 'https://www.facebook.com/share/1CMNTAxyEJ/',
 } as const;
 

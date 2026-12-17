@@ -1,9 +1,8 @@
 import { navigation, site } from '../../config/site';
-import { WhatsappIcon } from '../icons/WhatsappIcon';
 import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { Facebook, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -52,11 +51,21 @@ const Footer = memo(() => (
             Redefining the spice trade through ethical sourcing and uncompromising luxury. Your
             premium partner for Ceylon's finest exports.
           </p>
-          <div className="flex gap-4">
+          <div className="flex gap-1">
             {[
-              { Icon: Facebook, href: site.facebookUrl, label: 'Facebook' },
-              { Icon: WhatsappIcon, href: site.whatsappUrl, label: 'WhatsApp' },
-            ].map(({ Icon, href, label }) => (
+              {
+                icon: '/assets/icons/facebook.svg',
+                href: site.facebookUrl,
+                label: 'Facebook',
+                color: 'bg-[#0866ff]',
+              },
+              {
+                icon: '/assets/icons/instagram.svg',
+                href: site.instagramUrl,
+                label: 'Instagram',
+                color: 'bg-gradient-to-tr from-[#ffdc80] via-[#fd1d1d] to-[#833ab4]',
+              },
+            ].map(({ icon, href, label, color }) => (
               <motion.a
                 key={href}
                 aria-label={label}
@@ -65,9 +74,11 @@ const Footer = memo(() => (
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-brand-gold hover:text-brand-dark transition-all text-white"
+                className="w-11 h-11 rounded-full flex items-center justify-center hover:brightness-110 transition-[filter] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
               >
-                <Icon size={18} />
+                <span className={`w-7 h-7 rounded-full flex items-center justify-center ${color}`}>
+                  <img src={icon} alt="" width={16} height={16} className="brightness-0 invert" />
+                </span>
               </motion.a>
             ))}
           </div>
