@@ -145,7 +145,7 @@ const Footer = memo(() => (
             className="inline-flex min-h-11 items-center rounded-sm px-1 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
           >
             {/* Frame the supplied wordmark; screen blending hides its grey backdrop. */}
-            <span className="relative block w-28 aspect-[1665/590] overflow-hidden">
+            <span className="relative block w-20 aspect-[1665/590] overflow-hidden">
               <img
                 src="/assets/branding/xlogica-logo.png"
                 alt="Xlogica"
