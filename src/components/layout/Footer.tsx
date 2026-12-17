@@ -65,6 +65,12 @@ const Footer = memo(() => (
                 label: 'Instagram',
                 color: 'bg-gradient-to-tr from-[#ffdc80] via-[#fd1d1d] to-[#833ab4]',
               },
+              {
+                icon: '/assets/icons/whatsapp.svg',
+                href: site.whatsappUrl,
+                label: 'WhatsApp',
+                color: 'bg-[#128c4b]',
+              },
             ].map(({ icon, href, label, color }) => (
               <motion.a
                 key={href}

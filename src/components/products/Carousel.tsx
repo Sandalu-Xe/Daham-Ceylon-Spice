@@ -6,8 +6,8 @@ import type { Product } from '../../types/product';
 
 export default function Carousel({ items }: { items: Product[] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [animate, setAnimate] = useState(true);
   const [itemsPerView, setItemsPerView] = useState(1);
-  const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [paused, setPaused] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
@@ -29,17 +29,33 @@ export default function Carousel({ items }: { items: Product[] }) {
     };
   }, []);
 
-  const maxIndex = Math.max(0, items.length - itemsPerView);
-  const visibleIndex = Math.min(currentIndex, maxIndex);
+  const canSlide = items.length > itemsPerView;
+  const maxIndex = canSlide ? items.length - 1 : 0;
+  const visibleIndex = canSlide ? Math.min(currentIndex, items.length) : 0;
+  const activeIndex = visibleIndex % (items.length || 1);
+  // Trailing copies let the last product move left into the first without rewinding.
+  const slides = canSlide ? [...items, ...items.slice(0, itemsPerView)] : items;
+
+  useEffect(() => {
+    if (animate) return;
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => setAnimate(true));
+    });
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+    };
+  }, [animate]);
   const playing = !paused && !reducedMotion;
 
   useEffect(() => {
-    if (!playing || hovered || focused || !pageVisible || !inView || maxIndex === 0) return;
+    if (!playing || focused || !pageVisible || !inView || maxIndex === 0) return;
     const timer = window.setInterval(() => {
-      setCurrentIndex((index) => (index >= maxIndex ? 0 : index + 1));
-    }, 5000);
+      setCurrentIndex((index) => Math.min(index + 1, items.length));
+    }, 2000);
     return () => window.clearInterval(timer);
-  }, [playing, hovered, focused, pageVisible, inView, maxIndex]);
+  }, [playing, focused, pageVisible, inView, maxIndex, items.length]);
 
   return (
     <div
@@ -48,10 +64,6 @@ export default function Carousel({ items }: { items: Product[] }) {
       aria-roledescription="carousel"
       aria-label="Spice collection"
       className="relative w-full group/carousel"
-      onPointerEnter={(event) => {
-        if (event.pointerType === 'mouse') setHovered(true);
-      }}
-      onPointerLeave={() => setHovered(false)}
       onFocusCapture={() => setFocused(true)}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
@@ -59,18 +71,28 @@ export default function Carousel({ items }: { items: Product[] }) {
     >
       <div className="overflow-hidden w-full relative px-2 sm:px-12">
         <div
-          className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
+          className={`flex ${animate ? 'transition-transform duration-500 ease-out motion-reduce:transition-none' : ''}`}
+          onTransitionEnd={(event) => {
+            if (
+              event.target === event.currentTarget &&
+              event.propertyName === 'transform' &&
+              visibleIndex === items.length
+            ) {
+              setAnimate(false);
+              setCurrentIndex(0);
+            }
+          }}
           style={{ transform: `translateX(-${visibleIndex * (100 / itemsPerView)}%)` }}
         >
-          {items.map((product, index) => {
+          {slides.map((product, index) => {
             const visible = index >= visibleIndex && index < visibleIndex + itemsPerView;
             const nearby = index >= visibleIndex - 1 && index <= visibleIndex + itemsPerView;
             return (
               <div
-                key={product.id}
+                key={`${product.id}-${index}`}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${index + 1} of ${items.length}`}
+                aria-label={`${(index % items.length) + 1} of ${items.length}`}
                 aria-hidden={!visible}
                 inert={!visible}
                 className="shrink-0 px-2 sm:px-4"
@@ -85,7 +107,7 @@ export default function Carousel({ items }: { items: Product[] }) {
       <button
         type="button"
         className="absolute left-0 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white/80 dark:bg-brand-dark/80 text-brand-dark dark:text-white shadow-md hover:bg-white dark:hover:bg-brand-dark transition-colors disabled:opacity-30"
-        onClick={() => setCurrentIndex(visibleIndex === 0 ? maxIndex : visibleIndex - 1)}
+        onClick={() => setCurrentIndex(activeIndex === 0 ? maxIndex : activeIndex - 1)}
         disabled={maxIndex === 0}
         aria-label="Previous slide"
       >
@@ -94,7 +116,13 @@ export default function Carousel({ items }: { items: Product[] }) {
       <button
         type="button"
         className="absolute right-0 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white/80 dark:bg-brand-dark/80 text-brand-dark dark:text-white shadow-md hover:bg-white dark:hover:bg-brand-dark transition-colors disabled:opacity-30"
-        onClick={() => setCurrentIndex(visibleIndex >= maxIndex ? 0 : visibleIndex + 1)}
+        onClick={() =>
+          setCurrentIndex(
+            reducedMotion
+              ? (activeIndex + 1) % items.length
+              : Math.min(visibleIndex + 1, items.length),
+          )
+        }
         disabled={maxIndex === 0}
         aria-label="Next slide"
       >
@@ -108,10 +136,10 @@ export default function Carousel({ items }: { items: Product[] }) {
             onClick={() => setCurrentIndex(index)}
             className="flex h-9 min-w-7 items-center justify-center px-1"
             aria-label={`Go to slide ${index + 1}`}
-            aria-current={index === visibleIndex ? 'true' : undefined}
+            aria-current={index === activeIndex ? 'true' : undefined}
           >
             <span
-              className={`block h-1 rounded-full ${index === visibleIndex ? 'w-6 bg-brand-gold' : 'w-3 bg-brand-dark/20 dark:bg-white/20'}`}
+              className={`block h-1 rounded-full ${index === activeIndex ? 'w-6 bg-brand-gold' : 'w-3 bg-brand-dark/20 dark:bg-white/20'}`}
             />
           </button>
         ))}
