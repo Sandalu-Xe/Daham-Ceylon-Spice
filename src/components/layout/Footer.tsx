@@ -22,7 +22,7 @@ const itemVariants = {
 };
 
 const Footer = memo(() => (
-  <footer className="bg-brand-dark text-white pt-24 pb-12 px-6 border-t border-white/5 overflow-hidden">
+  <footer className="bg-brand-dark text-white pt-24 pb-28 px-6 border-t border-white/5 overflow-hidden">
     <div className="max-w-7xl mx-auto">
       <motion.div
         variants={containerVariants}
@@ -135,17 +135,29 @@ const Footer = memo(() => (
         className="pt-8 border-t border-brand-gold/15 flex flex-col md:flex-row justify-between items-center gap-3 md:gap-8 font-serif text-sm md:text-base font-normal leading-relaxed tracking-normal text-center md:text-left text-white/65"
       >
         <p>© 2026 Daham Ceylon Spice (PVT) LTD. All Rights Reserved.</p>
-        <p className="shrink-0">
-          Designed and developed by{' '}
+        <div className="flex shrink-0 items-center justify-center gap-3">
+          <span>Developed by</span>
           <a
             href="https://www.facebook.com/share/1ChbmVignv/?mibextid=wwXIfr"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-1 font-medium italic text-brand-gold decoration-brand-gold/40 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold transition-colors"
+            aria-label="Xlogica on Facebook (opens in a new tab)"
+            className="inline-flex min-h-11 items-center rounded-sm px-1 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
           >
-            Xlogica
+            {/* Frame the supplied wordmark; screen blending hides its grey backdrop. */}
+            <span className="relative block w-28 aspect-[1665/590] overflow-hidden">
+              <img
+                src="/assets/branding/xlogica-logo.png"
+                alt="Xlogica"
+                width={2058}
+                height={1920}
+                loading="lazy"
+                decoding="async"
+                className="absolute left-[-10.21%] top-[-120.34%] w-[123.61%] max-w-none h-auto [filter:brightness(.6)_contrast(10)] mix-blend-screen"
+              />
+            </span>
           </a>
-        </p>
+        </div>
       </motion.div>
     </div>
   </footer>
